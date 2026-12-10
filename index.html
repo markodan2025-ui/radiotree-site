@@ -67,6 +67,13 @@
   .gpb{display:inline-block;line-height:0;padding:0;margin:-2px 0;border-radius:10px}
   .gpb:focus-visible{outline:2px solid var(--live);outline-offset:4px}
   .gp{display:block;height:56px;width:auto}
+  /* Snimke s TV-a: prave slike sucelja, 1400 px, webp. */
+  .shot{margin:40px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{font-size:13px;color:var(--dim);padding:10px 14px;background:var(--card)}
+  .shots2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+  .shots2 .shot{margin:0}
+  @media(max-width:760px){ .shots2{grid-template-columns:1fr} }
   .btn{display:inline-block;padding:15px 26px;border-radius:12px;font-weight:600;font-size:16px;
     text-decoration:none;background:var(--amber);color:#12100A;border:1px solid transparent}
   .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
@@ -179,10 +186,11 @@
     <h2 data-i18n="s1.h2"></h2>
     <p class="sub" data-i18n="s1.sub"></p>
     <div class="stat">
-      <div><b>70+</b><span data-i18n="s1.n1"></span></div>
+      <div><b>90</b><span data-i18n="s1.n1"></span></div>
       <div><b>350+</b><span data-i18n="s1.n2"></span></div>
       <div><b>18</b><span data-i18n="s1.n3"></span></div>
     </div>
+    <figure class="shot"><img src="shot-lossless.webp" alt="" width="1400" height="788" loading="lazy" decoding="async"><figcaption data-i18n="sh.lossless"></figcaption></figure>
   </div>
 </section>
 
@@ -210,7 +218,7 @@
     </div>
     <p class="sub" style="margin-top:26px" data-i18n="s2.credit"></p>
 
-    <!-- Where ROOTS gets its information. Written as a specification, not as an
+    <!-- Where Story (ROOTS in the app panel) gets its information. Written as a specification, not as an
          apology: the reader should finish it knowing how the feature works,
          not feeling that something was excused. -->
     <div class="quiet" style="margin-top:26px">
@@ -243,6 +251,10 @@
         <p data-i18n="s3.c3p"></p>
       </div>
     </div>
+    <div class="shots2">
+      <figure class="shot"><img src="shot-rt78.webp" alt="" width="1400" height="788" loading="lazy" decoding="async"><figcaption data-i18n="sh.rt78"></figcaption></figure>
+      <figure class="shot"><img src="shot-globe.webp" alt="" width="1400" height="788" loading="lazy" decoding="async"><figcaption data-i18n="sh.globe"></figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -271,6 +283,12 @@
         <li data-i18n="s5.l5"></li>
         <li data-i18n="s5.l6"></li>
       </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="shots2">
+      <figure class="shot"><img src="shot-edit.webp" alt="" width="1400" height="788" loading="lazy" decoding="async"><figcaption data-i18n="sh.edit"></figcaption></figure>
+      <figure class="shot"><img src="shot-hide.webp" alt="" width="1400" height="788" loading="lazy" decoding="async"><figcaption data-i18n="sh.hide"></figcaption></figure>
     </div>
   </div>
 </section>
@@ -361,7 +379,7 @@ en: {
   "hero.tagline":"Every song has roots.",
   "hero.under":"Radio tells you the name. RadioTree tells you what it is — and where it came from.",
   "hero.p1":"<b>Every station measured, not guessed</b> — the app reads the real bitrate off the stream itself. Catalogues lie; a measurement doesn't.",
-  "hero.p2":"<b>Over 70 verified lossless stations</b> — a Lossless tab that earned its name, because every one of them was checked",
+  "hero.p2":"<b>90 measured lossless stations</b> — a Lossless tab that earned its name, because every one of them was checked",
   "hero.p3":"<b>350+ stations by artist</b> — Miles Davis, Bowie, Mozart, Taylor Swift",
   "hero.p4":"<b>Who the artist is, what album the song came from</b> — one button, on screen",
   "hero.p5":"<b>Rename, hide and reorder anything</b> — with the remote in your hand",
@@ -374,7 +392,12 @@ en: {
   "s1.n1":"lossless stations, hand-checked — and verified to actually be lossless, not merely labelled that way",
   "s1.n2":"stations gathered around the musicians you already love, from Miles Davis to Taylor Swift",
   "s1.n3":"tabs you can reorder, rename around and hide, so the app matches how you listen",
-  "s2.tag":"Roots",
+  "s2.tag":"Story",
+  "sh.lossless":"The Lossless tab: every tile shows the measured format.",
+  "sh.rt78":"RT78, the analogue tuner screensaver.",
+  "sh.globe":"The globe screensaver: where the station is broadcasting from.",
+  "sh.edit":"Long-press OK on any station: move, rename, edit, hide.",
+  "sh.hide":"Hide whole countries you never listen to.",
   "s2.h2":"Radio tells you the name. <em>RadioTree tells you where it came from.</em>",
   "s2.sub":"Radio gives you a name and moves on. Who the artist is, where they are from, which album the song came off — that is usually one search away on a phone you did not want to pick up. Here it is one button, on the screen you are already looking at.",
   "s2.c1h":"The artist",
@@ -384,10 +407,10 @@ en: {
   "s2.c3h":"The words",
   "s2.c3p":"Lyrics are not ours to print, so we hand them over instead: a code on the screen opens them on your phone, where reading actually works.",
   "s2.credit":"Text comes from Wikipedia and MusicBrainz and is credited on screen. Lyrics are never copied — only linked. No account, no subscription, no tracking — the same as everything else here.",
-  "s2.src1":"<b style=\"color:#F0EADD;font-weight:400\">Where ROOTS gets its information.</b> ROOTS reads from open sources — Wikipedia, MusicBrainz and Wikidata — starting from whatever the station sends with the track.",
+  "s2.src1":"<b style=\"color:#F0EADD;font-weight:400\">Where Story gets its information.</b> Story reads from open sources — Wikipedia, MusicBrainz and Wikidata — starting from whatever the station sends with the track.",
   "s2.src2":"Stations decide what they send. Some send the full name, some an abbreviation or a misspelling, some send the show title alongside the artist. A name cannot always be recovered from that.",
   "s2.src3":"Some artists simply are not in those sources — session players, small labels, regional acts. Collaborations and ensembles named after their leader arrive as a single line but stand for more than one entry. We improve name matching with every release.",
-  "s2.src4":"When ROOTS finds nothing, it does not mean there is no story. It means there was nowhere to look this time.",
+  "s2.src4":"When Story finds nothing, it does not mean there is nothing to tell. It means there was nowhere to look this time.",
   "s3.tag":"Built for the room, not the pocket",
   "s3.h2":"A television is furniture. It should <em>look like something</em> when the music plays.",
   "s3.c1h":"Two hi-fi screensavers",
@@ -450,7 +473,7 @@ hr: {
   "hero.tagline":"Svaka pjesma ima korijen.",
   "hero.under":"Radio ti kaže ime. RadioTree ti kaže što je to — i odakle je došlo.",
   "hero.p1":"<b>Svaka postaja izmjerena, ne pretpostavljena</b> — aplikacija čita stvarni protok s toka. Katalozi lažu; mjerenje ne.",
-  "hero.p2":"<b>Preko 70 provjerenih lossless postaja</b> — kartica koja je zaslužila ime, jer je svaka provjerena",
+  "hero.p2":"<b>90 izmjerenih lossless postaja</b> — kartica koja je zaslužila ime, jer je svaka provjerena",
   "hero.p3":"<b>350+ postaja po izvođaču</b> — Miles Davis, Bowie, Mozart, Taylor Swift",
   "hero.p4":"<b>Tko je izvođač, s kojeg je albuma pjesma</b> — jedan gumb, na zaslonu",
   "hero.p5":"<b>Preimenuj, sakrij i posloži sve</b> — s daljinskim u ruci",
@@ -463,7 +486,12 @@ hr: {
   "s1.n1":"lossless postaja, provjerenih rukom — i potvrđeno bez gubitaka, a ne samo tako označenih",
   "s1.n2":"postaja okupljenih oko glazbenika koje već voliš, od Milesa Davisa do Taylor Swift",
   "s1.n3":"kartica koje možeš presložiti, preimenovati i sakriti, da aplikacija prati kako slušaš",
-  "s2.tag":"Roots",
+  "s2.tag":"Priča",
+  "sh.lossless":"Kartica Lossless: na svakoj pločici izmjereni format.",
+  "sh.rt78":"RT78, čuvar zaslona s analognim tunerom.",
+  "sh.globe":"Globus: odakle postaja emitira.",
+  "sh.edit":"Dugi pritisak OK na bilo koju postaju: premjesti, preimenuj, uredi, sakrij.",
+  "sh.hide":"Sakrij cijele zemlje koje nikad ne slušaš.",
   "s2.h2":"Radio ti kaže ime. <em>RadioTree ti kaže odakle je došlo.</em>",
   "s2.sub":"Radio ti da ime i ide dalje. Tko je izvođač, odakle je, s kojeg je albuma pjesma — to je obično jedna pretraga na mobitelu koji nisi htio uzeti u ruke. Ovdje je jedan gumb, na zaslonu u koji već gledaš.",
   "s2.c1h":"Izvođač",
@@ -473,10 +501,10 @@ hr: {
   "s2.c3h":"Riječi",
   "s2.c3p":"Tekstovi nisu naši da ih ispisujemo, pa ih prosljeđujemo: kod na zaslonu otvara ih na tvom mobitelu, gdje čitanje stvarno funkcionira.",
   "s2.credit":"Tekst dolazi s Wikipedije i MusicBrainza i izvor se navodi na zaslonu. Tekstovi pjesama nikad se ne prepisuju — samo povezuju. Bez računa, bez pretplate, bez praćenja — kao i sve ostalo ovdje.",
-  "s2.src1":"<b style=\"color:#F0EADD;font-weight:400\">Odakle ROOTS zna.</b> ROOTS čita iz otvorenih izvora — Wikipedije, MusicBrainza i Wikidate — a polazi od onoga što postaja pošalje uz pjesmu.",
+  "s2.src1":"<b style=\"color:#F0EADD;font-weight:400\">Odakle Priča zna.</b> Priča čita iz otvorenih izvora — Wikipedije, MusicBrainza i Wikidate — a polazi od onoga što postaja pošalje uz pjesmu.",
   "s2.src2":"Postaje same odlučuju što šalju. Neke pošalju puno ime, neke kraticu ili pogrešno napisano ime, a neke uz izvođača pošalju i naziv emisije. Iz takvog zapisa se ime ne da uvijek prepoznati.",
   "s2.src3":"Ima i izvođača kojih u tim izvorima nema — sesijskih glazbenika, malih izdanja, lokalnih imena. Suradnje i sastavi nazvani po vođi stižu kao jedan zapis, a iza njega stoji više od jednog članka. Prepoznavanje imena popravljamo sa svakom verzijom.",
-  "s2.src4":"Kad ROOTS ne nađe ništa, to ne znači da priče nema. Znači da je ovaj put nije bilo gdje potražiti.",
+  "s2.src4":"Kad Priča ne nađe ništa, to ne znači da je nema. Znači da je ovaj put nije bilo gdje potražiti.",
   "s3.tag":"Za sobu, ne za džep",
   "s3.h2":"Televizor je namještaj. Trebao bi <em>izgledati kao nešto</em> dok glazba svira.",
   "s3.c1h":"Dva hi-fi čuvara zaslona",
@@ -539,7 +567,7 @@ es: {
   "hero.tagline":"Cada canción tiene raíces.",
   "hero.under":"La radio te dice el nombre. RadioTree te dice qué es — y de dónde viene.",
   "hero.p1":"<b>Cada emisora medida, no supuesta</b> — la app lee el bitrate real del propio flujo. Los catálogos mienten; una medición no.",
-  "hero.p2":"<b>Más de 70 emisoras sin pérdidas verificadas</b> — una pestaña Lossless que se ganó el nombre, porque cada una fue comprobada",
+  "hero.p2":"<b>90 emisoras sin pérdidas medidas</b> — una pestaña Lossless que se ganó el nombre, porque cada una fue comprobada",
   "hero.p3":"<b>Más de 350 emisoras por artista</b> — Miles Davis, Bowie, Mozart, Taylor Swift",
   "hero.p4":"<b>Quién es el artista, de qué álbum viene la canción</b> — un botón, en pantalla",
   "hero.p5":"<b>Renombra, oculta y reordena lo que quieras</b> — con el mando en la mano",
@@ -552,7 +580,12 @@ es: {
   "s1.n1":"emisoras sin pérdidas, comprobadas a mano — y verificadas como realmente sin pérdidas, no solo etiquetadas así",
   "s1.n2":"emisoras reunidas en torno a los músicos que ya te gustan, de Miles Davis a Taylor Swift",
   "s1.n3":"pestañas que puedes reordenar, renombrar y ocultar, para que la app siga tu forma de escuchar",
-  "s2.tag":"Roots",
+  "s2.tag":"Historia",
+  "sh.lossless":"La pestaña Lossless: cada ficha muestra el formato medido.",
+  "sh.rt78":"RT78, el salvapantallas del sintonizador analógico.",
+  "sh.globe":"El globo: desde dónde emite la emisora.",
+  "sh.edit":"Pulsación larga de OK en cualquier emisora: mover, renombrar, editar, ocultar.",
+  "sh.hide":"Oculta países enteros que nunca escuchas.",
   "s2.h2":"La radio te dice el nombre. <em>RadioTree te dice de dónde viene.</em>",
   "s2.sub":"La radio te da un nombre y sigue adelante. Quién es el artista, de dónde es, de qué álbum salió la canción — eso suele estar a una búsqueda de distancia en un móvil que no querías coger. Aquí es un botón, en la pantalla que ya estás mirando.",
   "s2.c1h":"El artista",
@@ -562,10 +595,10 @@ es: {
   "s2.c3h":"Las letras",
   "s2.c3p":"Las letras no son nuestras para imprimirlas, así que te las pasamos: un código en pantalla las abre en tu móvil, donde leer sí funciona.",
   "s2.credit":"El texto procede de Wikipedia y MusicBrainz y se acredita en pantalla. Las letras nunca se copian — solo se enlazan. Sin cuenta, sin suscripción, sin rastreo — igual que todo lo demás aquí.",
-  "s2.src1":"<b style=\"color:#F0EADD;font-weight:400\">De dónde saca ROOTS la información.</b> ROOTS lee de fuentes abiertas — Wikipedia, MusicBrainz y Wikidata — partiendo de lo que la emisora envía junto a la canción.",
+  "s2.src1":"<b style=\"color:#F0EADD;font-weight:400\">De dónde saca Historia la información.</b> Historia lee de fuentes abiertas — Wikipedia, MusicBrainz y Wikidata — partiendo de lo que la emisora envía junto a la canción.",
   "s2.src2":"Las emisoras deciden qué envían. Unas mandan el nombre completo, otras una abreviatura o un nombre mal escrito, y otras añaden el título del programa junto al artista. De ahí no siempre se puede recuperar un nombre.",
   "s2.src3":"Hay artistas que sencillamente no están en esas fuentes — músicos de sesión, sellos pequeños, nombres locales. Las colaboraciones y los grupos bautizados con el nombre de su líder llegan en una sola línea pero representan más de una entrada. Mejoramos el reconocimiento de nombres en cada versión.",
-  "s2.src4":"Cuando ROOTS no encuentra nada, no significa que no haya historia. Significa que esta vez no había dónde buscarla.",
+  "s2.src4":"Cuando Historia no encuentra nada, no significa que no exista. Significa que esta vez no había dónde buscarla.",
   "s3.tag":"Pensado para la sala, no para el bolsillo",
   "s3.h2":"Un televisor es un mueble. Debería <em>parecer algo</em> mientras suena la música.",
   "s3.c1h":"Dos salvapantallas hi-fi",
@@ -628,7 +661,7 @@ fr: {
   "hero.tagline":"Chaque morceau a des racines.",
   "hero.under":"La radio vous donne le nom. RadioTree vous dit ce que c'est — et d'où cela vient.",
   "hero.p1":"<b>Chaque station mesurée, non supposée</b> — l'application lit le débit réel sur le flux lui-même. Les catalogues mentent ; une mesure, non.",
-  "hero.p2":"<b>Plus de 70 stations sans perte vérifiées</b> — un onglet Lossless qui a mérité son nom, parce que chacune a été contrôlée",
+  "hero.p2":"<b>90 stations sans perte mesurées</b> — un onglet Lossless qui a mérité son nom, parce que chacune a été contrôlée",
   "hero.p3":"<b>Plus de 350 stations par artiste</b> — Miles Davis, Bowie, Mozart, Taylor Swift",
   "hero.p4":"<b>Qui est l'artiste, de quel album vient le morceau</b> — un bouton, à l'écran",
   "hero.p5":"<b>Renommez, masquez et réorganisez tout</b> — la télécommande à la main",
@@ -641,7 +674,12 @@ fr: {
   "s1.n1":"stations sans perte, vérifiées à la main — et confirmées réellement sans perte, pas simplement étiquetées ainsi",
   "s1.n2":"stations rassemblées autour des musiciens que vous aimez déjà, de Miles Davis à Taylor Swift",
   "s1.n3":"onglets que vous pouvez réordonner, renommer et masquer, pour que l'application suive votre façon d'écouter",
-  "s2.tag":"Roots",
+  "s2.tag":"Histoire",
+  "sh.lossless":"L'onglet Lossless : chaque vignette affiche le format mesuré.",
+  "sh.rt78":"RT78, l'écran de veille du tuner analogique.",
+  "sh.globe":"Le globe : d'où émet la station.",
+  "sh.edit":"Appui long sur OK sur n'importe quelle station : déplacer, renommer, modifier, masquer.",
+  "sh.hide":"Masquez des pays entiers que vous n'écoutez jamais.",
   "s2.h2":"La radio vous donne le nom. <em>RadioTree vous dit d'où cela vient.</em>",
   "s2.sub":"La radio vous donne un nom puis passe à autre chose. Qui est l'artiste, d'où il vient, de quel album sort le morceau — c'est en général à une recherche près sur un téléphone que vous n'aviez pas envie de prendre. Ici, c'est un bouton, sur l'écran que vous regardez déjà.",
   "s2.c1h":"L'artiste",
@@ -651,10 +689,10 @@ fr: {
   "s2.c3h":"Les paroles",
   "s2.c3p":"Les paroles ne nous appartiennent pas, alors nous vous les transmettons : un code à l'écran les ouvre sur votre téléphone, là où la lecture fonctionne vraiment.",
   "s2.credit":"Le texte provient de Wikipédia et de MusicBrainz, et la source est indiquée à l'écran. Les paroles ne sont jamais copiées — seulement liées. Sans compte, sans abonnement, sans suivi — comme tout le reste ici.",
-  "s2.src1":"<b style=\"color:#F0EADD;font-weight:400\">D'où ROOTS tient ses informations.</b> ROOTS puise dans des sources ouvertes — Wikipédia, MusicBrainz et Wikidata — en partant de ce que la station envoie avec le morceau.",
+  "s2.src1":"<b style=\"color:#F0EADD;font-weight:400\">D'où Histoire tient ses informations.</b> Histoire puise dans des sources ouvertes — Wikipédia, MusicBrainz et Wikidata — en partant de ce que la station envoie avec le morceau.",
   "s2.src2":"Les stations décident de ce qu'elles envoient. Certaines transmettent le nom complet, d'autres une abréviation ou un nom mal orthographié, d'autres encore ajoutent le titre de l'émission à côté de l'artiste. Un nom ne peut pas toujours être retrouvé à partir de cela.",
   "s2.src3":"Certains artistes ne figurent tout simplement pas dans ces sources — musiciens de studio, petits labels, noms régionaux. Les collaborations et les formations nommées d'après leur chef arrivent sur une seule ligne mais renvoient à plus d'une notice. Nous améliorons la reconnaissance des noms à chaque version.",
-  "s2.src4":"Quand ROOTS ne trouve rien, cela ne veut pas dire qu'il n'y a pas d'histoire. Cela veut dire qu'il n'y avait nulle part où la chercher cette fois-ci.",
+  "s2.src4":"Quand Histoire ne trouve rien, cela ne veut pas dire qu'elle n'existe pas. Cela veut dire qu'il n'y avait nulle part où la chercher cette fois-ci.",
   "s3.tag":"Conçu pour la pièce, pas pour la poche",
   "s3.h2":"Un téléviseur est un meuble. Il devrait <em>ressembler à quelque chose</em> quand la musique joue.",
   "s3.c1h":"Deux écrans de veille hi-fi",
